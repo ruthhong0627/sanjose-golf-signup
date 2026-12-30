@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>例賽報名</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#12231a;--soft:#e9f3ec;--line:#b9cfc1;--main:#0b5d38;--sub:#46594e;--guest:#a8450a;--warn:#fff0d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:hidden}
+h1,h2,h3,p,ol{margin:0;padding:0}ol{list-style:none}button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:700}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:4px solid #f2a33a;outline-offset:2px}
+h1{font-size:21px;font-weight:900;line-height:1.25}h2{font-size:24px;font-weight:900;line-height:1.3}h3{font-size:19px}
+body.busy{cursor:progress}body.busy main{opacity:.55;pointer-events:none}
+header{background:var(--main);color:#fff;padding:14px 16px}header>*{max-width:680px;margin-inline:auto}header p{font-size:17px;font-weight:500;margin-top:2px}
+nav{display:flex;gap:8px;margin-top:10px}nav[hidden]{display:none}nav button{flex:1;padding:4px;min-height:44px;font-size:16px;background:transparent;color:#fff;border-color:#ffffff88}nav button[aria-pressed=true]{background:#fff;color:var(--main);border-color:#fff}
+main{max-width:712px;margin:auto;padding:16px 16px 56px;display:grid;gap:14px}
+.big{display:grid;gap:10px}.big button{min-height:64px;font-size:22px;text-align:left;padding:10px 20px}.big span,.other span{display:block;font-size:15px;font-weight:400;color:var(--sub)}
+.go{background:var(--main)!important;border-color:var(--main)!important;color:#fff!important}.go span{color:#fff!important}
+.other{text-align:left;padding:10px 16px;font-size:19px}
+.done{background:var(--main);color:#fff;border-radius:14px;padding:14px 16px;display:flex;gap:12px;justify-content:space-between;align-items:center}.done.no{background:var(--soft);color:var(--ink)}.done b{font-size:24px;font-weight:900;line-height:1.25;display:block}.done button{flex:none;color:var(--ink)}
+.ok,.err{border-radius:12px;padding:10px 14px;font-weight:700}.ok{background:var(--soft)}.err{background:var(--warn)}.note{font-size:15px;color:var(--sub)}
+label{font-weight:700;display:block}input{width:100%;min-height:52px;font-size:22px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 14px;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}.two button{min-height:54px;font-size:19px;padding:6px}.two button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;margin-top:6px}.wall li{background:var(--soft);border-radius:8px;text-align:center;padding:6px 2px;font-weight:700;font-size:18px;line-height:1.25;overflow-wrap:anywhere}.wall small{display:block;font-size:13px;font-weight:400}.wall .gu{color:var(--guest)}.wall .no{background:none;border:1px solid var(--line);font-weight:500}.wall .wt{background:var(--warn);font-weight:500}.wall .me{background:var(--main);color:#fff}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}.names button{font-size:20px;min-height:58px;padding:4px;line-height:1.25;overflow-wrap:anywhere}.names small{display:block;font-size:13px;font-weight:400}.names .gu{color:var(--guest)}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.row b{font-size:21px;overflow-wrap:anywhere}.row span{display:block;font-size:15px;color:var(--sub)}.row button{flex:none}.gu b{color:var(--guest)}
+.st{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);border-radius:12px;padding:10px 4px;text-align:center}.st b{display:block;font-size:30px;line-height:1.15;font-weight:900}.st span{font-size:15px}
+.box{border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:10px}.box.full{border-color:var(--main);background:var(--soft)}
+.card{border:2px solid var(--line);border-radius:14px;padding:8px 10px}.card.bad{border-color:#d9902f}.card>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px}.card>div:first-child button{min-height:40px;padding:2px 12px;font-size:16px}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.tray{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}.seats button,.seats i{min-height:52px;padding:2px;font-size:17px;line-height:1.2;border-radius:10px;border:2px solid var(--line);overflow-wrap:anywhere;font-style:normal}.seats i{border-style:dashed;display:grid;place-items:center;color:var(--sub);font-size:14px;text-align:center}.seats button{background:var(--soft)}.seats .gu{color:var(--guest)}.seats button[aria-pressed=true]{background:#f2a33a;border-color:#b86e0c;color:#12231a}
+.card p{font-size:15px;font-weight:700;color:#8a3d05;margin-top:4px}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:10px 0;display:grid;gap:8px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--soft);border-radius:12px;padding:12px 14px}
+#pic{width:100%;border:1px solid var(--line);border-radius:8px;display:block}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:6px 4px;text-align:center;white-space:nowrap}th{background:var(--soft);font-size:14px}td.un{background:var(--warn);font-weight:900}
+/* 縮短頁面 */
+header{padding:10px 16px}header p{display:inline-block;margin:0 10px 0 0;font-size:16px}nav{margin-top:6px}nav button{min-height:40px}
+main{padding:12px 16px 32px;gap:10px}h2{font-size:21px}h3{font-size:17px}
+.big{gap:8px}.big button{min-height:56px;font-size:21px;padding:6px 18px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pair .other:first-child:nth-last-child(odd){grid-column:1/-1}.other{padding:7px 12px;font-size:18px;line-height:1.3}.other span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.done{padding:9px 14px}.done b{font-size:21px}.ok,.err{padding:7px 12px}
+.wall{grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:4px}.wall li{font-size:16px;padding:4px 1px}
+.names{grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:7px}.names button{font-size:18px;min-height:50px;padding:2px}.names small{font-size:12px}
+.st{padding:5px 4px}.st b{font-size:25px}.st span{font-size:14px}.box{padding:9px 12px;gap:6px}
+.grp{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;align-items:center}.grp>b{font-size:19px;text-align:center;color:var(--main)}.grp p{grid-column:2;font-size:15px;font-weight:700;color:#8a3d05}.grp.bad>b{color:#8a3d05}
+.seats{margin:0;gap:5px}.seats button,.seats i{min-height:44px}.seats .drop{background:var(--main);border-color:var(--main);color:#fff;font-size:15px}
+details{border:2px solid var(--line);border-radius:12px;padding:0 12px}summary{cursor:pointer;font-weight:700;padding:10px 0}details>*:last-child{margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><h1 id="title">例賽報名</h1><div id="info"></div><nav id="nav" hidden></nav></header>
+<main id="app" aria-live="polite"><h2>請稍候…</h2></main>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+(() => {
+// 只需要改這兩行
+const LIFF_ID = '2013499599-R4JEJFOf';
+const API = 'https://script.google.com/macros/s/AKfycbxJPHXT6b7vsKX7fip16hodKPWe4VXoLWP7K-xbRYXjfdGpKAU8lM3JlTR8HPJRl8JQWA/exec';
+
+const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const T = { eat: '參加並用餐', play: '參加不用餐', no: '不克參加' }, SIZE = 4;
+let D = null, G = [], dirty = false, sel = '', base = '[]'; // base：開始調整時，已存好的分組
+const U = { tab: 'me', view: 'home', who: '', edit: false, msg: '', err: '', ask: null, name: '', meal: true, mate: true };
+const on = a => a === 'eat' || a === 'play';
+const act = (a, v = '') => `data-a="${a}" data-v="${esc(v)}"`;
+const btn = (t, a, v, c = '') => `<button class="${c}" ${act(a, v)}>${t}</button>`;
+const md = d => d.split('-').map(Number);
+const dayText = d => { const [y, m, n] = md(d); return `${m}月${n}日（週${'日一二三四五六'[new Date(Date.UTC(y, m - 1, n)).getUTCDay()]}）`; };
+const timeText = t => /\d/.test(t) ? `${t} 開球` : '開球時間待確認';
+const timesText = e => (e.meet ? `報到 ${e.meet}，` : '') + timeText(e.time);
+const person = n => D.ev.going.find(p => p.n === n), isGuest = n => !!person(n) && !person(n).m;
+const myMates = () => (D.ev.mates.find(g => g.includes(D.me.n)) || []).filter(n => n !== D.me.n);
+
+async function api(body) {
+  document.body.classList.add('busy');
+  try {
+    const r = await fetch(API, { method: 'POST', body: JSON.stringify({ ...body, date: D && D.ev ? D.ev.d : '', token: liff.getAccessToken() }) });
+    const j = await r.json();
+    U.err = ''; U.ask = null;
+    if (j.ask) { U.ask = { kind: j.ask, msg: j.error, body }; return null; }
+    if (j.error) { U.err = j.error; return null; }
+    D = j; sync(); return j;
+  } catch (e) { U.err = '連線不順，請再試一次'; return null; }
+  finally { document.body.classList.remove('busy'); }
+}
+
+/* ---------- 會員 ---------- */
+const note = () => (U.err ? `<p class="err" role="alert">${esc(U.err)}</p>` : '') + (U.msg ? `<p class="ok" role="status">${esc(U.msg)}</p>` : '');
+const back = () => btn('回上一頁', 'view', 'home');
+const answers = a => `<div class="big">${Object.keys(T).map(k => btn(T[k], a, k)).join('')}</div>`;
+const wall = (t, l, c) => l.length ? `<div><h3>${t} ${l.length} 人</h3><ol class="wall">${l.map(p => `<li class="${p.n === D.me.n ? 'me' : c || (p.m === false ? 'gu' : '')}">${esc(p.n)}</li>`).join('')}</ol></div>` : '';
+const toP = l => l.map(n => ({ n }));
+
+function first() {
+  if (U.view === 'sure') return `<h2>您是「${esc(U.who)}」嗎？</h2>${note()}<div class="big">${btn('對，我是' + esc(U.who), 'bind', U.who, 'go')}${btn('不是，重新選', 'view', 'names')}</div>`;
+  if (U.view === 'names') return `<h2>請按您的名字</h2>${note()}<div class="names">${D.names.map(n => btn(esc(n), 'sure', n)).join('')}</div><p class="note">找不到自己的名字，請找秘書。</p>${back()}`;
+  return `<h2>歡迎！</h2><p>第一次使用，請按下面的按鈕，再選您的名字。之後會自動認得您。</p>${note()}<div class="big">${btn('我是會員', 'view', 'names', 'go')}</div><p class="note">來賓不用自己報名，請邀您來的會員幫您報名。</p>`;
+}
+function home() {
+  const e = D.ev, a = e.mine, go = on(a), lock = e.closed && !D.me.gm, gs = e.going.filter(p => p.by === D.me.n), ms = myMates();
+  const all = [D.me.n, ...ms], solo = all.length === SIZE && all.filter(n => !isGuest(n)).length === 1;
+  return `<h2>${esc(D.me.n)}，您好</h2>
+  ${a && !U.edit ? `<div class="done ${go ? '' : 'no'}"><div><b>${go ? '您已經報名了' : '您這次不克參加'}</b><span>${go ? T[a] : '已經收到您的回覆'}</span></div>${lock ? '' : btn('更改', 'edit')}</div>` : lock ? '' : '<p>請按一個：</p>' + answers('reply')}
+  ${lock ? '<p class="err">報名已經結束。要報名或更改，請直接聯絡總幹事。</p>' : ''}${note()}
+  ${solo ? '<p class="err">您這組是 1 位會員配 3 位來賓，您這場的成績不列入。</p>' : ''}
+  ${lock ? '' : `<div class="pair">${go ? btn(`我已經約好組<span>${ms.length ? '同組：' + ms.map(esc).join('、') : '沒有約就不用按'}</span>`, 'view', 'mate', 'other') : ''}${btn(`幫來賓報名<span>${gs.length ? '已報：' + gs.map(g => esc(g.n)).join('、') : '帶朋友來打球'}</span>`, 'view', 'guest', 'other')}${btn('幫其他會員報名<span>替球友按</span>', 'view', 'other', 'other')}</div>`}
+  ${wall('已報名', e.going)}${wall('不克參加', toP(e.no), 'no')}<p class="note">${e.going.some(p => !p.m) ? '橘色字是來賓。' : ''}${e.waiting ? `還有 ${e.waiting} 位會員沒回覆。` : ''}</p>`;
+}
+function guest() {
+  const l = D.ev.going.filter(p => p.by === D.me.n), ms = myMates(), two = (v, a, x, y) => `<div class="two"><button ${act(a, 1)} aria-pressed="${v}">${x}</button><button ${act(a, '')} aria-pressed="${!v}">${y}</button></div>`;
+  return `<h2>幫來賓報名</h2>${note()}
+  ${l.length ? `<div>${l.map(g => `<div class="row gu"><div><b>${esc(g.n)}</b><span>${g.a === 'eat' ? '用餐' + (D.fee ? `，餐費 ${D.fee} 元` : '') : '不用餐'}，${ms.includes(g.n) ? '和我同組' : '由總幹事安排'}</span></div>${btn('取消', 'unguest', g.n)}</div>`).join('')}</div>` : ''}
+  <label for="gn">${l.length ? '再加一位，' : ''}來賓姓名<input id="gn" value="${esc(U.name)}" maxlength="12" autocomplete="off" placeholder="請輸入姓名"></label>
+  <div><b>來賓要用餐嗎？</b>${two(U.meal, 'meal', '用餐' + (D.fee ? ` ${D.fee} 元` : ''), '不用餐')}</div>
+  <div><b>要和您同組嗎？</b>${two(U.mate, 'same', '和我同組', '總幹事安排')}</div>
+  <div class="big">${btn('加入這位來賓', 'addGuest', '', 'go')}</div>${back()}`;
+}
+function mate() {
+  const ms = myMates(), left = SIZE - 1 - ms.length, e = D.ev;
+  const cell = (n, g) => { const no = e.no.includes(n), grp = e.mates.find(x => x.includes(n)), p = person(n);
+    return `<button class="${g ? 'gu' : ''}" ${act('mate', n)} ${no || (grp && grp.length > left) ? 'disabled' : ''}>${esc(n)}<small>${no ? '不克參加' : grp ? `已約 ${grp.length} 人同組` : g ? `${esc(p.by)}的來賓` : p ? '已報名' : '還沒報名'}</small></button>`; };
+  const gs = e.going.filter(p => p.by && !ms.includes(p.n)).map(p => p.n);
+  return `<h2>我已經約好組</h2>${note()}
+  <div class="box"><h3>您這組目前 ${ms.length + 1} 人（一組 ${SIZE} 人）</h3><div><div class="row"><b>${esc(D.me.n)}</b><span>您</span></div>${ms.map(n => `<div class="row ${isGuest(n) ? 'gu' : ''}"><div><b>${esc(n)}</b><span>${isGuest(n) ? '來賓' : person(n) ? '會員' : '會員，還沒報名，請提醒他'}</span></div>${btn('移出', 'unmate', n)}</div>`).join('')}</div></div>
+  ${left > 0 ? `<h3>按名字加入，還可以加 ${left} 人</h3><div class="names">${D.pick.filter(n => !ms.includes(n)).map(n => cell(n)).join('')}</div>${gs.length ? `<h3>已報名的來賓</h3><div class="names">${gs.map(n => cell(n, true)).join('')}</div>` : ''}${btn('同組的來賓還沒報名<span>按這裡幫來賓報名</span>', 'view', 'guest', 'other')}` : '<p class="ok">您這組已經滿 4 人了。</p>'}
+  <div class="big">${btn('選好了', 'view', 'home', 'go')}</div>${ms.length ? btn('我要退出這組', 'unmate', D.me.n) : ''}`;
+}
+function other() {
+  const st = n => { const p = person(n); return p ? T[p.a] : D.ev.no.includes(n) ? T.no : ''; };
+  if (U.who) return `<h2>幫 ${esc(U.who)} 報名</h2>${st(U.who) ? `<p>目前回覆：${st(U.who)}</p>` : ''}${note()}${answers('replyFor')}${btn('選別人', 'who', '')}`;
+  return `<h2>要幫誰報名？</h2>${note()}<div class="names">${D.pick.map(n => btn(`${esc(n)}${st(n) ? `<small>${st(n)}</small>` : ''}`, 'who', n)).join('')}</div>${back()}`;
+}
+function ask() {
+  const k = U.ask, b = (t, v, c) => btn(t, 'yes', v, c);
+  return `<h2>請確認一下</h2><p class="err" role="alert">${esc(k.msg)}</p><div class="big">${
+    k.kind === 'solo' ? (k.body.action === 'guest' ? b('請總幹事排到別組', 'apart', 'go') : '') + b('仍要同組<span>那位會員這場成績不列入</span>', 'ok') :
+    k.kind === 'stale' ? b('看最新的分組<span>我剛才調整的不要了</span>', 'fresh', 'go') + b('用我排的這份<span>會蓋掉另一位排的</span>', 'ok') :
+    k.kind === 'close' ? b('確定結束報名', 'ok', 'go') : b('確定不克參加', 'ok', 'go')}${btn('回上一頁', 'cancel')}</div>`;
+}
+
+/* ---------- 總幹事 ---------- */
+const reserved = g => D.ev.closed ? [] : [...new Set(D.ev.mates.filter(x => x.some(n => g.includes(n))).flat())].filter(n => !person(n));
+const tray = () => { const s = new Set(G.flat()); return D.ev.going.map(p => p.n).filter(n => !s.has(n)); };
+function sync() {
+  if (!D.ev || !D.ev.plan) return;
+  if (!dirty) { G = D.ev.plan.length ? D.ev.plan : D.ev.mates; base = JSON.stringify(D.ev.plan); }
+  G = G.map(g => g.filter(person)).filter(g => dirty || D.ev.plan.length ? g.length : g.length > 1);
+  if (!person(sel)) sel = '';
+}
+const moved = () => { const s = new Set(D.ev.plan.flat()); return { add: D.ev.going.map(p => p.n).filter(n => !s.has(n)), cut: [...s].filter(n => !person(n)) }; };
+const isFull = () => G.length > 0 && !tray().length && G.every(g => g.length === SIZE);
+function warnings(g) {
+  const gu = g.filter(isGuest).length, m = g.length - gu, r = reserved(g), w = [];
+  if (!m) w.push('這組沒有會員'); else if (m === 1 && !r.length) w.push('只有 1 位會員，成績不列入');
+  if (gu > 2) w.push(`有 ${gu} 位來賓`);
+  for (const x of D.ev.mates) { const here = x.filter(n => g.includes(n)), away = x.filter(n => person(n) && !g.includes(n)); if (here.length && away.length) w.push(`${here.join('、')} 和 ${away.join('、')} 約好同組，現在分開了`); }
+  return w;
+}
+/** 自動配對：約好的人不拆開，先補滿缺人的組，每組至少 2 位會員、來賓最多 2 位 */
+function auto() {
+  const rest = new Set(tray()), keep = G.map(g => [...g]);
+  for (const x of D.ev.mates) { // 後來才報名、但早就約好的人，先回到自己那組
+    const late = x.filter(n => rest.has(n)); if (!late.length) continue;
+    const home = keep.find(g => g.some(n => x.includes(n)) && g.length + late.length <= SIZE);
+    if (home) home.push(...late); else keep.push(late);
+    late.forEach(n => rest.delete(n));
+  }
+  rest.forEach(n => keep.push([n]));
+  const unit = (g, i) => { const r = reserved(g).length, gu = g.filter(isGuest).length; return { g, i, s: g.length + r, gu, m: g.length - gu + r }; };
+  const us = keep.map(unit), fixed = us.filter(u => u.s >= SIZE), free = us.filter(u => u.s < SIZE), need = Math.ceil(free.reduce((t, u) => t + u.s, 0) / SIZE);
+  let best = null, low = Infinity;
+  for (let k = 0; k < 3000 && low > 0; k++) {
+    const bins = [];
+    for (const u of free.map(u => [u.s + Math.random() * .9, u]).sort((a, b) => b[0] - a[0]).map(x => x[1])) {
+      const c = bins.filter(b => b.s + u.s <= SIZE && b.gu + u.gu <= 2);
+      let b = c[Math.floor(Math.random() * c.length)];
+      if (!b || (bins.length < need && Math.random() < .5)) bins.push(b = { us: [], s: 0, gu: 0, m: 0 });
+      b.us.push(u); b.s += u.s; b.gu += u.gu; b.m += u.m;
+    }
+    const score = bins.reduce((t, b) => t + (b.m < 2 ? 100 : 0) + (b.gu > 2 ? 60 : 0) + 3 * (SIZE - b.s) ** 2, 0);
+    if (score < low) { low = score; best = bins; }
+  }
+  const out = fixed.map(u => ({ i: u.i, g: u.g })).concat((best || []).map(b => ({ i: Math.min(...b.us.map(u => u.i)), g: b.us.sort((x, y) => x.i - y.i).flatMap(u => u.g) })));
+  G = out.sort((a, b) => a.i - b.i).map(x => x.g); dirty = true; sel = '';
+}
+const stats = () => { const g = D.ev.going, gu = g.filter(p => !p.m); return `<div class="st"><div><b>${g.length - gu.length}</b><span>會員</span></div><div><b>${gu.length}</b><span>來賓</span></div><div><b>${g.filter(p => p.a === 'eat').length}</b><span>用餐</span></div><div><b>${D.ev.waiting}</b><span>未回覆</span></div></div>${D.fee && gu.length ? `<p>來賓用餐 ${gu.filter(p => p.a === 'eat').length} 人，應收餐費 <b>${(gu.filter(p => p.a === 'eat').length * D.fee).toLocaleString()} 元</b></p>` : ''}`; };
+const chip = n => `<button class="${isGuest(n) ? 'gu' : ''}" ${act('pick', n)} aria-pressed="${sel === n}">${esc(n)}</button>`;
+function eventForm() {
+  const f = U.f;
+  return `<h2>這一場的球場和時間</h2>${note()}<p>${dayText(D.ev.d)}</p>
+  <label>球場<input data-f="place" value="${esc(f.place)}" maxlength="20" autocomplete="off"></label>
+  <label>報到時間<input type="time" data-f="meet" value="${esc(f.meet)}"></label>
+  <label>開球時間<input type="time" data-f="time" value="${esc(f.time)}"></label>
+  <p class="note">還沒確定的時間可以先空著。</p>
+  <div class="big">${btn('存好', 'saveEvent', '', 'go')}</div>${back()}`;
+}
+function manager() {
+  if (U.view === 'event') return eventForm();
+  const e = D.ev, t = tray(), full = isFull(), short = G.filter(g => g.length < SIZE).length, h = D.hist, mv = moved(), saved = e.done && !dirty;
+  const box = e.closed ? `<div class="box full"><h3>報名已結束</h3><p>會員不能再報名或更改，只有總幹事和管理者可以改。</p>${btn('重新開放報名', 'open')}</div>`
+    : full ? `<div class="box full"><h3>全部滿組了，共 ${G.length} 組</h3><p>${saved ? '可以結束報名了，避免又有人加進來。' : '請先按下面的「排組完成」，再結束報名。'}</p>${btn('結束報名', 'close', '', saved ? 'go' : '')}</div>`
+    : `<div class="box"><h3>報名開放中</h3><p>${t.length ? `還有 ${t.length} 人沒排組` : ''}${t.length && short ? '，' : ''}${short ? `有 ${short} 組不滿 4 人` : ''}${!t.length && !short ? '還沒有人報名' : ''}</p>${btn('結束報名', 'close')}</div>`;
+  return `<h2>總幹事</h2>${note()}${stats()}${box}
+  ${e.done && (mv.add.length || mv.cut.length) ? `<p class="err">排組完成後有異動。${mv.add.length ? '新報名：' + mv.add.map(esc).join('、') + '。' : ''}${mv.cut.length ? '取消：' + mv.cut.map(esc).join('、') + '。' : ''}請調整後再按一次「排組完成」。</p>` : ''}
+  <div class="row"><div><b>${esc(e.place)}</b><span>${e.meet ? '' : '報到時間還沒填，'}${esc(timesText(e))}</span></div>${btn('修改', 'editEvent')}</div>
+  <h2>排組</h2><p class="note">橘色字是來賓。要換位置：先按一個人，再按空位，或按另一個人互換。</p>
+  ${t.length ? `<div class="card"><div><h3>還沒排組 ${t.length} 人</h3>${sel && !t.includes(sel) ? btn('放這裡', 'put', -1) : ''}</div><div class="seats tray">${t.map(chip).join('')}</div></div><div class="big">${btn('自動配對', 'auto', '', 'go')}</div>` : sel ? btn('把 ' + esc(sel) + ' 移出來，先不排', 'put', -1) : ''}
+  ${G.map((g, i) => { const w = warnings(g), r = reserved(g), left = SIZE - g.length; return `<div class="grp ${w.length ? 'bad' : ''}"><b aria-label="第 ${i + 1} 組">${i + 1}</b><div class="seats">${g.map(chip).join('')}${Array.from({ length: Math.max(0, left) }, (_, j) => sel && !g.includes(sel) ? btn('放這裡', 'put', i, 'drop') : `<i>${r[j] ? '等' + esc(r[j]) : '空位'}</i>`).join('')}</div>${w.map(x => `<p>${esc(x)}</p>`).join('')}</div>`; }).join('')}
+  ${sel ? btn('讓 ' + esc(sel) + ' 開新的一組', 'put', G.length) : ''}
+  ${G.length ? `<div class="bar">${saved ? '<p class="ok">已排組完成，圖片在下面。要修改，直接調整後再按一次「排組完成」。</p>' : `${sel ? `<p class="ok">已選 ${esc(sel)}</p>` : ''}${btn('排組完成', 'save', 1, 'go')}${dirty ? btn('先存起來，等一下再排', 'save', '') : ''}`}</div>` : ''}
+  ${saved && !mv.add.length && !mv.cut.length ? `<details><summary>分組表圖片（貼到群組給大家看）</summary>${picture()}</details>` : ''}
+  <details><summary>不克參加 ${e.no.length} 人、還沒回覆 ${e.wait.length} 人</summary>${wall('不克參加', toP(e.no), 'no')}${wall('還沒回覆', toP(e.wait), 'wt')}</details>
+  <details><summary>歷次回覆紀錄（誰常常沒回覆）</summary>${h.days.length ? `<div class="scroll"><table><tr><th>會員</th>${h.days.map(d => `<th>${md(d)[1]}/${md(d)[2]}</th>`).join('')}<th>沒回覆</th></tr>${h.rows.map(r => `<tr><td>${esc(r.n)}</td>${r.a.map(a => `<td class="${a ? '' : 'un'}">${on(a) ? '○' : a ? '✕' : '？'}</td>`).join('')}<td class="${r.miss > 1 ? 'un' : ''}">${r.miss} 次</td></tr>`).join('')}</table></div><p class="note">○ 參加　✕ 不克參加　？ 沒回覆。沒回覆最多的排前面，只有總幹事和管理者看得到。</p>` : '<p class="note">打完第一場之後，這裡會開始有紀錄。</p>'}</details>`;
+}
+
+/* ---------- 秘書 ---------- */
+function remindText() {
+  const e = D.ev, more = (SIZE - e.going.length % SIZE) % SIZE;
+  return `【${D.title}例賽提醒】\n${dayText(e.d)}${e.place}，${timesText(e)}\n目前報名 ${e.going.length} 人${more ? `，再 ${more} 位就滿組` : ''}。\n還沒回覆的球友，請點連結按一下：\nhttps://liff.line.me/${LIFF_ID}`;
+}
+function secretary() {
+  const e = D.ev, mv = moved(), stale = mv.add.length || mv.cut.length;
+  return `<h2>秘書</h2>${note()}${stats()}
+  <h2>提醒會員</h2>${e.closed ? '<p>報名已結束，不用再提醒。</p>' : e.today < e.remind ? `<p>${dayText(e.remind)}起，這裡會出現提醒文字，讓您貼到群組。</p>` : `<pre id="rt">${esc(remindText())}</pre><div class="two">${btn('直接貼到群組', 'postRemind', '', 'go')}${btn('複製文字', 'copy')}</div>`}
+  <h2>分組表圖片</h2>${!e.done ? '<p>總幹事還沒排好組。排好之後，圖片會出現在這裡。</p>' : `${stale ? '<p class="err">總幹事排好之後，又有人報名或取消。請等總幹事重新按「排組完成」，再貼圖片。</p>' : ''}${picture()}`}`;
+}
+const picture = () => `<img id="pic" alt="分組表"><p><b>用手指長按圖片</b>，選「儲存」或「分享」，再貼到群組。</p>${btn('下載圖片（電腦用）', 'save2')}`;
+function paint() {
+  const e = D.ev, gs = e.plan, W = 1080, H0 = 210, R = 128, c = document.createElement('canvas'), x = c.getContext('2d');
+  const gu = gs.flat().filter(isGuest).length, n = gs.flat().length;
+  c.width = W; c.height = H0 + gs.length * R + 90;
+  const f = (s, w = 700) => { x.font = `${w} ${s}px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif`; };
+  const fit = (t, cx, y, max, s) => { do { f(s); s -= 2; } while (x.measureText(t).width > max && s > 20); x.fillText(t, cx, y); };
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, c.height); x.fillStyle = '#0b5d38'; x.fillRect(0, 0, W, H0 - 20);
+  x.textBaseline = 'middle'; x.textAlign = 'center'; x.fillStyle = '#fff';
+  fit(`${D.title}例賽分組表`, W / 2, 66, W - 60, 60); fit(`${dayText(e.d)}${e.place}　${timesText(e)}`, W / 2, 142, W - 60, 42);
+  gs.forEach((g, i) => {
+    const y = H0 + i * R; if (i % 2 === 0) { x.fillStyle = '#e9f3ec'; x.fillRect(20, y, W - 40, R); }
+    x.fillStyle = '#0b5d38'; f(36, 900); x.fillText(`第${i + 1}組`, 90, y + R / 2);
+    g.forEach((p, j) => { const cx = 270 + j * 220; x.fillStyle = isGuest(p) ? '#a8450a' : '#12231a'; fit(p, cx, y + R / 2 - (isGuest(p) ? 14 : 0), 206, 46); if (isGuest(p)) { f(24, 500); x.fillText('來賓', cx, y + R / 2 + 32); } });
+  });
+  x.fillStyle = '#46594e'; f(32, 500); x.fillText(`共 ${n} 人：會員 ${n - gu} 人，來賓 ${gu} 人`, W / 2, c.height - 44);
+  return c.toDataURL('image/png');
+}
+
+function draw() {
+  if (!D) { $('app').innerHTML = `${note()}${btn('再試一次', 'reload')}`; return; }
+  const e = D.ev;
+  $('title').textContent = (D.title || '') + '例賽報名';
+  $('info').innerHTML = e ? `<p>${dayText(e.d)}${esc(e.place)}</p><p>${esc(timesText(e))}${e.closed ? '　報名已結束' : ''}</p>${e.note ? `<p>${esc(e.note)}</p>` : ''}` : '';
+  const tabs = D.me && e ? [['me', '我的報名'], ...(D.me.gm ? [['gm', '總幹事']] : []), ...(D.me.sec ? [['sec', '秘書']] : [])] : [];
+  if (!tabs.some(t => t[0] === U.tab)) U.tab = 'me';
+  $('nav').innerHTML = tabs.map(([k, t]) => `<button ${act('tab', k)} aria-pressed="${U.tab === k}">${t}</button>`).join(''); $('nav').hidden = tabs.length < 2;
+  $('app').innerHTML = !D.me ? first() : !e ? '<h2>目前沒有開放報名的例賽</h2>' : U.ask ? ask() : U.tab === 'gm' ? manager() : U.tab === 'sec' ? secretary() : (({ guest, mate, other })[U.view] || home)();
+  if ($('pic')) $('pic').src = paint();
+}
+
+/* ---------- 貼回群組的小卡片 ---------- */
+function card(d) {
+  const e = D.ev, no = d.a === 'no', g = e.going;
+  const head = d.guest ? `${d.by} ${no ? '取消來賓' : '幫來賓'} ${d.who}${no ? '' : ' 報名了'}` : d.who === d.by ? `${d.who} ${no ? '這次不克參加' : '報名了'}` : `${d.by} 幫 ${d.who} ${no ? '回覆不克參加' : '報名了'}`;
+  const sum = `參加 ${g.length} 人，用餐 ${g.filter(p => p.a === 'eat').length} 人`, t = (text, o) => ({ type: 'text', text, size: 'sm', wrap: true, ...o });
+  return { text: `${head}\n${sum}`, flex: { type: 'flex', altText: `${head}，${sum}`, contents: { type: 'bubble', size: 'kilo', body: { type: 'box', layout: 'vertical', spacing: 'xs', paddingAll: '12px', action: { type: 'uri', label: '看名單', uri: 'https://liff.line.me/' + LIFF_ID }, contents: [
+    t(head, { weight: 'bold', color: '#0b5d38' }), t(`${md(e.d)[1]}/${md(e.d)[2]} ${sum}　看名單 ›`, { size: 'xs', color: '#666666' })] } } } };
+}
+async function post(list) { for (const m of list) { try { await liff.sendMessages([m]); return true; } catch (e) { console.warn(e); } } return false; }
+async function tell(d) {
+  if (!d || !d.tell) return;
+  const c = card(d);
+  if (!await post([c.flex, { type: 'text', text: c.text }])) U.msg += (U.msg ? '。' : '') + '已經存好了，但沒有貼到群組。請從 LINE 群組裡點連結打開';
+}
+async function send(body) {
+  const j = await api(body); if (!j) return;
+  const d = j.did;
+  if (body.action === 'reply') Object.assign(U, { view: 'home', edit: false, msg: d.who === d.by ? '' : `已幫 ${d.who} 回覆：${T[d.a]}`, who: '' });
+  if (body.action === 'guest') Object.assign(U, { name: '', meal: true, mate: true, msg: `${d.who} 報名完成` });
+  if (body.action === 'unguest') U.msg = `已取消 ${d.who}`;
+  if (body.action === 'mate') U.msg = `${body.name} 已加入您這組`;
+  if (body.action === 'unmate') U.msg = body.name === D.me.n ? '您已退出這組' : `${body.name} 已移出`;
+  if (body.action === 'arrange') { dirty = false; sync(); U.msg = d.done ? '排組完成' : '已經存起來了'; }
+  if (body.action === 'event') Object.assign(U, { view: 'home', msg: '球場和時間存好了' + (D.ev.done ? '。分組表圖片也換成新的了，貼過的話請重貼' : '') });
+  if (body.action === 'close') U.msg = d.closed ? '報名已結束' : '報名重新開放了';
+  draw(); await tell(d);
+}
+const clear = () => { U.msg = U.err = ''; U.ask = null; };
+const A = {
+  view(v) { clear(); if (v === 'guest' && D.ev && !on(D.ev.mine)) { U.err = '請先按上面的按鈕，幫自己報名參加，再幫來賓報名'; return; } U.view = v; U.edit = false; U.who = ''; if (v === 'guest') Object.assign(U, { name: '', meal: true, mate: myMates().length < SIZE - 1 }); },
+  tab(v) { clear(); U.tab = v; U.view = 'home'; U.edit = false; return A.reload(); },
+  sure(v) { clear(); U.who = v; U.view = 'sure'; }, who(v) { clear(); U.who = v; }, edit() { clear(); U.edit = true; },
+  async bind(v) { if (await api({ action: 'bind', name: v })) A.view('home'); },
+  reply: v => send({ action: 'reply', a: v }), replyFor: v => send({ action: 'reply', a: v, who: U.who }),
+  meal(v) { U.meal = !!v; }, same(v) { U.mate = !!v; },
+  addGuest() { U.msg = ''; if (!U.name.trim()) { U.err = '請先輸入來賓姓名'; return; } return send({ action: 'guest', name: U.name, meal: U.meal, mate: U.mate }); },
+  unguest: v => { U.msg = ''; return send({ action: 'unguest', name: v }); }, mate: v => { U.msg = ''; return send({ action: 'mate', name: v }); }, unmate: v => { U.msg = ''; return send({ action: 'unmate', name: v }); },
+  yes(v) { const b = U.ask.body; U.ask = null; if (v === 'fresh') { dirty = false; sel = ''; return A.reload(); } return send(v === 'apart' ? { ...b, mate: false } : { ...b, ok: true }); }, cancel() { U.ask = null; U.edit = false; },
+  auto() { clear(); auto(); U.msg = '配好了，請看一下，沒問題就按「排組完成」'; },
+  pick(v) {
+    clear();
+    if (!sel || sel === v) { sel = sel === v ? '' : v; return; }
+    const a = G.find(g => g.includes(sel)), b = G.find(g => g.includes(v));
+    if (a === b) { sel = v; return; }
+    if (a) a[a.indexOf(sel)] = v; if (b) b[b.indexOf(v)] = sel;
+    U.msg = `${sel} 和 ${v} 已互換`; dirty = true; sel = '';
+  },
+  put(v) { clear(); const to = +v, dest = to >= 0 ? G[to] || (G[to] = []) : null; G.forEach(g => { if (g.includes(sel)) g.splice(g.indexOf(sel), 1); }); if (dest) dest.push(sel); G = G.filter(g => g.length); dirty = true; sel = ''; },
+  save(v) { clear(); if (v && tray().length) { U.err = `還有 ${tray().length} 人沒排組，請先按「自動配對」或自己排`; return; } return send({ action: 'arrange', groups: G, done: !!v, was: base }); },
+  close() { clear(); const s = G.filter(g => g.length < SIZE).length, t = tray().length; U.ask = { kind: 'close', msg: (t ? `還有 ${t} 人沒排組。` : '') + (s ? `還有 ${s} 組不滿 4 人。` : '') + '結束後，會員就不能再報名或更改。', body: { action: 'close', v: true } }; },
+  editEvent() { clear(); const e = D.ev, t = v => /^\d{1,2}:\d{2}$/.test(v) ? v.padStart(5, '0') : ''; U.f = { place: e.place, meet: t(e.meet), time: t(e.time) }; U.view = 'event'; },
+  saveEvent() { clear(); return send({ action: 'event', ...U.f }); },
+  open() { clear(); return send({ action: 'close', v: false }); },
+  async postRemind() { clear(); U.msg = await post([{ type: 'text', text: remindText() }]) ? '已經貼到群組了' : '沒有貼成功。請從 LINE 群組裡點連結打開，或改用「複製文字」'; },
+  async copy() { clear(); try { await navigator.clipboard.writeText(remindText()); U.msg = '已複製，請到群組貼上'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('rt')); getSelection().removeAllRanges(); getSelection().addRange(r); U.msg = document.execCommand('copy') ? '已複製，請到群組貼上' : '不能自動複製，請長按文字複製'; } },
+  save2() { const a = document.createElement('a'); a.href = $('pic').src; a.download = `分組表${D.ev.d}.png`; a.click(); },
+  async reload() { await api({ action: 'state' }); }
+};
+let busy = false;
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-a]'); if (!b || busy) return;
+  const a = b.dataset.a; busy = true;
+  try { await A[a](b.dataset.v); } finally { busy = false; }
+  draw(); if (!['pick', 'put', 'meal', 'same'].includes(a)) scrollTo(0, 0);
+});
+document.addEventListener('input', e => { if (e.target.id === 'gn') U.name = e.target.value; if (e.target.dataset.f) U.f[e.target.dataset.f] = e.target.value; });
+(async () => {
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+    await api({ action: 'state' });
+  } catch (e) { console.error(e); U.err = '打不開報名頁，請關掉後從 LINE 群組重新點連結'; }
+  draw();
+})();
+})();
+</script></body></html>

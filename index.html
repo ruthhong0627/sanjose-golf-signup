@@ -45,6 +45,7 @@ main{padding:12px 16px 32px;gap:10px}h2{font-size:21px}h3{font-size:17px}
 .grp{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;align-items:center}.grp>b{font-size:19px;text-align:center;color:var(--main)}.grp p{grid-column:2;font-size:15px;font-weight:700;color:#8a3d05}.grp.bad>b{color:#8a3d05}
 .seats{margin:0;gap:5px}.seats button,.seats i{min-height:44px}.seats .drop{background:var(--main);border-color:var(--main);color:#fff;font-size:15px}
 details{border:2px solid var(--line);border-radius:12px;padding:0 12px}summary{cursor:pointer;font-weight:700;padding:10px 0}details>*:last-child{margin-bottom:12px}
+.seats .pact:not([aria-pressed=true]),.key{background:#d6e6fb;border-color:#5a8ccb}.seats small{display:block;font-size:13px;font-weight:700;color:#174a86}.seats [aria-pressed=true] small{color:inherit}.key{border-radius:6px;padding:1px 6px;color:#174a86;font-weight:700}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><h1 id="title">例賽報名</h1><div id="info"></div><nav id="nav" hidden></nav></header>
@@ -183,7 +184,10 @@ function auto() {
   G = out.sort((a, b) => a.i - b.i).map(x => x.g); dirty = true; sel = '';
 }
 const stats = () => { const g = D.ev.going, gu = g.filter(p => !p.m); return `<div class="st"><div><b>${g.length - gu.length}</b><span>會員</span></div><div><b>${gu.length}</b><span>來賓</span></div><div><b>${g.filter(p => p.a === 'eat').length}</b><span>用餐</span></div><div><b>${D.ev.waiting}</b><span>未回覆</span></div></div>${D.fee && gu.length ? `<p>來賓用餐 ${gu.filter(p => p.a === 'eat').length} 人，應收餐費 <b>${(gu.filter(p => p.a === 'eat').length * D.fee).toLocaleString()} 元</b></p>` : ''}`; };
-const chip = n => `<button class="${isGuest(n) ? 'gu' : ''}" ${act('pick', n)} aria-pressed="${sel === n}">${esc(n)}</button>`;
+/** 自己約好的人：同一組約的人記號相同（約A、約B…） */
+const pacts = () => D.ev.mates.filter(x => (D.ev.closed ? x.filter(person) : x).length > 1);
+const pact = n => { const i = pacts().findIndex(x => x.includes(n)); return i < 0 ? '' : '約' + String.fromCharCode(65 + i); };
+const chip = n => { const p = pact(n); return `<button class="${isGuest(n) ? 'gu' : ''} ${p ? 'pact' : ''}" ${act('pick', n)} aria-pressed="${sel === n}">${esc(n)}${p ? `<small>${p}</small>` : ''}</button>`; };
 function eventForm() {
   const f = U.f;
   return `<h2>這一場的球場和時間</h2>${note()}<p>${dayText(D.ev.d)}</p>
@@ -202,7 +206,7 @@ function manager() {
   return `<h2>總幹事</h2>${note()}${stats()}${box}
   ${e.done && (mv.add.length || mv.cut.length) ? `<p class="err">排組完成後有異動。${mv.add.length ? '新報名：' + mv.add.map(esc).join('、') + '。' : ''}${mv.cut.length ? '取消：' + mv.cut.map(esc).join('、') + '。' : ''}請調整後再按一次「排組完成」。</p>` : ''}
   <div class="row"><div><b>${esc(e.place)}</b><span>${e.meet ? '' : '報到時間還沒填，'}${esc(timesText(e))}</span></div>${btn('修改', 'editEvent')}</div>
-  <h2>排組</h2><p class="note">橘色字是來賓。要換位置：先按一個人，再按空位，或按另一個人互換。</p>
+  <h2>排組</h2><p class="note">橘色字是來賓。要換位置：先按一個人，再按空位，或按另一個人互換。</p>${pacts().length ? '<p class="note"><span class="key">藍底</span> 是自己約好的，記號相同（例如都是「約A」）就是約在一起，請盡量不要拆開。</p>' : ''}
   ${t.length ? `<div class="card"><div><h3>還沒排組 ${t.length} 人</h3>${sel && !t.includes(sel) ? btn('放這裡', 'put', -1) : ''}</div><div class="seats tray">${t.map(chip).join('')}</div></div><div class="big">${btn('自動配對', 'auto', '', 'go')}</div>` : sel ? btn('把 ' + esc(sel) + ' 移出來，先不排', 'put', -1) : ''}
   ${G.map((g, i) => { const w = warnings(g), r = reserved(g), left = SIZE - g.length; return `<div class="grp ${w.length ? 'bad' : ''}"><b aria-label="第 ${i + 1} 組">${i + 1}</b><div class="seats">${g.map(chip).join('')}${Array.from({ length: Math.max(0, left) }, (_, j) => sel && !g.includes(sel) ? btn('放這裡', 'put', i, 'drop') : `<i>${r[j] ? '等' + esc(r[j]) : '空位'}</i>`).join('')}</div>${w.map(x => `<p>${esc(x)}</p>`).join('')}</div>`; }).join('')}
   ${sel ? btn('讓 ' + esc(sel) + ' 開新的一組', 'put', G.length) : ''}
